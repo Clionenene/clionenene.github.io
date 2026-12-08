@@ -1,0 +1,490 @@
+{
+  "_readme": "Single source of truth for the site. Edit this file, then run `python scripts/build.py`. Only list work that is already public.",
+
+  "person": {
+    "name": "Koki Fukuda",
+    "name_ja": "福田 航希",
+    "field": "Speech Science × Human–Computer Interaction",
+    "question": "How do we hear, understand, and interact with ourselves through voice?",
+    "intro": "I explore the relationship between human voice, perception, and the self through speech science and interactive technologies.",
+    "affiliation": "Master’s student (M2) · Takamichi Laboratory, Keio University",
+    "affiliation_short": "M2 · Takamichi Lab, Keio University",
+    "location": "Yokohama, Japan",
+    "email_user": "fukuda_koki",
+    "email_domain": "keio.jp",
+    "github": "https://github.com/Clionenene",
+    "orcid": "https://orcid.org/0009-0001-7164-8379",
+    "lab": "https://takamichi-lab.github.io/",
+    "site": "https://clionenene.github.io/",
+    "updated": "December 2026"
+  },
+
+  "about": {
+    "bio": [
+      "I am a master’s student at Keio University, working in the Takamichi Laboratory on speech science and human–computer interaction.",
+      "Most of my work starts from an ordinary discomfort: hearing a recording of your own voice. I study how people evaluate their own voice when they hear it played back, imagine it, or hear it re-synthesized by a machine — and what that means for voice technology that has to work for a particular listener rather than an average one.",
+      "Methodologically I move between large-scale online listening experiments, speech synthesis and signal processing, and small interactive systems built to test an idea in use."
+    ],
+    "bio_ja": "慶應義塾大学 高道研究室 修士2年．自分の声を「聴く・想像する・合成される」ときの知覚と，声を介した人とコンピュータの関係を研究しています．",
+    "interests": [
+      "Self-voice perception and auditory imagery",
+      "Voice confrontation and individual differences",
+      "Self-voice synthesis for learning and interaction",
+      "Emotional voice modulation and altered auditory feedback",
+      "Listener-adaptive speech technology"
+    ],
+    "timeline": [
+      { "when": "Now", "what": "Master’s program (M2), Keio University", "where": "Takamichi Laboratory — PI: Shinnosuke Takamichi" }
+    ]
+  },
+
+  "concepts": [
+    { "id": "voice", "label": "Voice", "kind": "core", "x": 250, "y": 265, "lp": "bl",
+      "question": "What is a voice once it can be recorded, imagined, modulated and synthesized — and is it still mine?",
+      "lead": "I treat the voice not only as a signal but as something people own, judge and feel through." },
+    { "id": "self", "label": "Self", "kind": "core", "x": 525, "y": 175, "lp": "r",
+      "question": "Where does the self sit in the loop between speaking and hearing?",
+      "lead": "Hearing yourself is never neutral: the same voice can feel like you, or like a stranger." },
+    { "id": "human", "label": "Human", "kind": "core", "x": 775, "y": 300, "lp": "r",
+      "question": "How should speech technology adapt to the particular person who is listening?",
+      "lead": "Across these studies, individual differences are not noise to average out — they are part of the phenomenon." },
+
+    { "id": "perception", "label": "Perception", "kind": "concept", "group": "voice", "x": 380, "y": 345, "lp": "b",
+      "question": "How differently do we perceive our own voice when we hear it and when we imagine it?",
+      "lead": "In a 459-person experiment, played-back self-voice was rated more uncomfortable than imagined self-voice." },
+    { "id": "emotion", "label": "Emotion", "kind": "concept", "group": "voice", "x": 95, "y": 170, "lp": "r",
+      "question": "How much can a voice change before we notice — and can that change how we feel?",
+      "lead": "Thresholds for noticing a ‘happy’ modulation of one’s own voice varied widely from person to person." },
+    { "id": "preference", "label": "Preference", "kind": "concept", "group": "voice", "x": 120, "y": 405, "lp": "b",
+      "question": "Why do some people like their own voice while others cannot stand it?",
+      "lead": "People who generally like their own voice showed a smaller discomfort gap between playback and imagery." },
+    { "id": "speech-synthesis", "label": "Speech synthesis", "kind": "concept", "group": "voice", "x": 615, "y": 385, "lp": "b",
+      "question": "What should a synthetic voice be optimized for — fidelity, or the experience of the person listening?",
+      "lead": "Synthesis is a means here: for re-voicing lectures in a learner’s own voice, and for generating commentary in time." },
+
+    { "id": "identity", "label": "Identity", "kind": "concept", "group": "self", "x": 335, "y": 165, "lp": "t",
+      "question": "Why can a recording sound like me and still not feel like mine?",
+      "lead": "Self-likeness stayed similar between playback and imagery, while affective ratings dropped." },
+    { "id": "imagery", "label": "Imagery", "kind": "concept", "group": "self", "x": 430, "y": 62, "lp": "r",
+      "question": "What does the voice in our head sound like — and why does a recording so rarely match it?",
+      "lead": "Auditory imagery gives each of us a private version of our own voice to hold recordings against." },
+    { "id": "agency", "label": "Agency", "kind": "concept", "group": "self", "x": 675, "y": 95, "lp": "t",
+      "question": "If I hear my own voice saying words I never spoke, do I feel I said them?",
+      "lead": "In ELEVATE, learners who heard a lecture in their own self-heard voice reported a stronger sense of producing the words." },
+    { "id": "ownership", "label": "Ownership", "kind": "concept", "group": "self", "x": 850, "y": 62, "lp": "b",
+      "question": "When does a synthesized voice start to feel like mine?",
+      "lead": "Psychological ownership carried over to a synthesized self-voice — but not to what it said." },
+    { "id": "embodiment", "label": "Embodiment", "kind": "concept", "group": "self", "x": 660, "y": 245, "lp": "l",
+      "question": "Can a voice coming from outside the body be experienced as part of it?",
+      "lead": "With a synthesized self-heard voice, some listeners felt the voice was coming from inside their head." },
+
+    { "id": "learning", "label": "Learning", "kind": "concept", "group": "human", "x": 925, "y": 210, "lp": "b",
+      "question": "Can hearing a lecture in your own voice change what you remember — and how you feel about it?",
+      "lead": "Recall was higher on average but not significantly so, and motivation dropped. Both results matter." },
+    { "id": "context", "label": "Context", "kind": "concept", "group": "human", "x": 455, "y": 455, "lp": "b",
+      "question": "How much does what we just heard change how we judge a voice — or a piece of music?",
+      "lead": "Block order shifted the playback–imagery gap; a piece of music and the text describing it evoked different emotions." },
+    { "id": "hci", "label": "HCI", "kind": "concept", "group": "human", "x": 845, "y": 430, "lp": "b",
+      "full": "Human–Computer Interaction",
+      "question": "How can voice interfaces take individual perception seriously?",
+      "lead": "Listener-adaptive design is the implication that keeps returning across these projects." },
+    { "id": "timing", "label": "Timing", "kind": "concept", "group": "human", "x": 715, "y": 470, "lp": "b",
+      "question": "How late can a voice arrive before it stops feeling live?",
+      "lead": "Viewers of game commentary accepted 3.71 s of delay on average, depending on their experience and the scene." }
+  ],
+
+  "edges": [
+    ["voice", "self"], ["self", "human"], ["human", "voice"],
+    ["voice", "perception"], ["voice", "emotion"], ["voice", "preference"], ["voice", "speech-synthesis"],
+    ["self", "identity"], ["self", "imagery"], ["self", "agency"], ["self", "ownership"], ["self", "embodiment"],
+    ["human", "learning"], ["human", "hci"], ["human", "context"], ["human", "timing"],
+    ["perception", "imagery"], ["perception", "emotion"], ["perception", "context"],
+    ["identity", "preference"], ["identity", "ownership"],
+    ["agency", "embodiment"], ["agency", "ownership"],
+    ["learning", "speech-synthesis"], ["hci", "speech-synthesis"], ["hci", "timing"], ["preference", "context"]
+  ],
+
+  "themes": ["Self-voice", "Emotion", "Learning", "Timing", "Generative audio"],
+
+  "projects": [
+    {
+      "slug": "self-voice-gap",
+      "cat": "KF—005",
+      "short": "Self-voice gap",
+      "title": "What Makes Us Hate Our Own Voice?",
+      "subtitle": "Playback–imagery gaps in self-voice evaluation, and who feels them most",
+      "year": 2026,
+      "venue_short": "Interspeech 2026",
+      "role": "lead",
+      "role_label": "First author (equal contribution)",
+      "authors": ["Koki Fukuda*", "Shinnosuke Takamichi*"],
+      "author_note": "*Equal contribution.",
+      "venue_full": "Proc. Interspeech 2026, pp. 3538–3542, Sydney, Australia, Sep. 2026",
+      "themes": ["Self-voice"],
+      "concepts": ["self", "voice", "perception", "imagery", "identity", "preference", "context"],
+      "oneliner": "A 459-person experiment comparing how people judge their own voice when they hear it played back and when they only imagine it.",
+      "question": "How differently do we judge our own voice when we hear it played back and when we only imagine it — and who feels the gap most?",
+      "motivation": [
+        "Hearing a recording of your own voice is often unpleasant. Classic <em>voice confrontation</em> research explains this as a mismatch between the voice we expect and the recording, and the usual physical account is that speaking combines air- and bone-conducted sound while a recording carries only air.",
+        "That mismatch alone does not explain why people differ so much. Our own voice can also be generated internally, through auditory imagery — so the imagined and the played-back self-voice may simply be judged differently, and what we heard a moment ago may shift the comparison."
+      ],
+      "method": [
+        "An online within-participant study with Japanese participants recruited through a crowdsourcing platform (N = 459 analysed, after pre-defined quality screening of 637). Participants read two emotionally neutral sentences aloud and recorded them. In <em>playback</em> trials they listened to their recording once; in <em>imagery</em> trials they silently read the sentence while imagining their own voice reading it.",
+        "Four groups separate order effects from simple block-to-block drift: two counterbalanced crossover orders and two repetition baselines. After each trial, participants rated discomfort (primary outcome), desirability, valence, eeriness, strangeness, familiarity and self-likeness on 7-point scales. Mixed-effects models were used for the confirmatory tests, with Benjamini–Hochberg correction across secondary outcomes. Exploratory analyses related the gap to acoustic features (RMS energy, F0, spectral descriptors, MFCCs, wav2vec 2.0 embeddings) and listener traits using a pre-specified 70/30 discovery–validation split."
+      ],
+      "design": {
+        "caption": "Group design. Crossover groups test order; repetition baselines estimate drift.",
+        "rows": [
+          { "group": "Crossover", "b1": "Playback", "b2": "Imagery", "note": "order effect" },
+          { "group": "Crossover", "b1": "Imagery", "b2": "Playback", "note": "order effect" },
+          { "group": "Baseline", "b1": "Playback", "b2": "Playback", "note": "drift within playback" },
+          { "group": "Baseline", "b1": "Imagery", "b2": "Imagery", "note": "drift within imagery" }
+        ]
+      },
+      "findings": [
+        "Playback was rated more uncomfortable than imagery (β = 0.490 on the 7-point scale, 95% CI [0.385, 0.595]). It was also judged less desirable, eerier, stranger, less familiar and more negative in valence.",
+        "Self-likeness did not differ reliably between playback and imagery: a recording can sound like you and still feel worse.",
+        "People who generally like their own voice showed a smaller discomfort gap (β = −0.112, p = 0.035). Self-exposure to recordings, social anxiety and self-esteem were related to gaps in other ratings.",
+        "Order mattered, but part of it was block-to-block drift. After a simple drift adjustment, order effects remained for desirability and strangeness.",
+        "Replicated acoustic main effects were sparse, while 12 trait × acoustic interactions replicated — pointing to listener-specific weighting of acoustic cues rather than a universal acoustic signature of discomfort."
+      ],
+      "chart": "dotplot",
+      "chart_data": {
+        "title": "Playback minus imagery, by rating",
+        "subtitle": "Fixed-effect estimates (β) on the 7-point scale. Positive values mean higher ratings in playback.",
+        "rows": [
+          { "label": "Eeriness", "b": 0.506 },
+          { "label": "Discomfort", "b": 0.490, "lo": 0.385, "hi": 0.595, "primary": true },
+          { "label": "Strangeness", "b": 0.439 },
+          { "label": "Familiarity", "b": -0.179 },
+          { "label": "Valence", "b": -0.320 },
+          { "label": "Desirability", "b": -0.518 },
+          { "label": "Self-likeness", "b": null, "note": "no reliable difference" }
+        ],
+        "source": "Values as reported in the text of Fukuda & Takamichi (Interspeech 2026), §3.1.1. The 95% CI is shown only where the text reports it; self-likeness is omitted because no estimate is given in the text."
+      },
+      "open_questions": [
+        "Listener-adaptive models of self-voice evaluation, with listener-specific priors and cue weights.",
+        "More controlled follow-up studies that separate carryover from drift.",
+        "What these gaps mean for applications that play a person’s own voice back to them."
+      ],
+      "links": [
+        { "label": "Paper", "url": "https://www.isca-archive.org/interspeech_2026/fukuda26_interspeech.html" },
+        { "label": "PDF", "url": "https://www.isca-archive.org/interspeech_2026/fukuda26_interspeech.pdf" },
+        { "label": "DOI", "url": "https://doi.org/10.21437/Interspeech.2026-973" },
+        { "label": "Code", "url": "https://github.com/takamichi-lab/selfvoice-playback-imagery-gap" }
+      ],
+      "audio": [],
+      "pubs": ["fukuda26_interspeech", "fukuda26_slp"],
+      "palette": { "bg": "#E6DED0", "ink": "#262822", "accent": "#AD624A", "label": "#AD624A" }
+    },
+
+    {
+      "slug": "aaf-emotion-threshold",
+      "cat": "KF—004",
+      "short": "Just noticeable",
+      "title": "How Much Can Your Voice Change Before You Notice?",
+      "title_ja": "Altered auditory feedbackに基づく感情誘導における音声特徴量弁別閾の調査",
+      "subtitle": "Discrimination thresholds for emotional voice modulation in altered auditory feedback",
+      "year": 2026,
+      "venue_short": "IPSJ SIG-SLP",
+      "role": "co",
+      "role_label": "Co-author (led by Hayate Nakamura)",
+      "authors": ["Hayate Nakamura", "Koki Fukuda", "Shinnosuke Takamichi", "Ryu Ohata"],
+      "venue_full": "IPSJ SIG on Spoken Language Processing, Mar. 2026 and Jun. 2026 (in Japanese)",
+      "themes": ["Self-voice", "Emotion"],
+      "concepts": ["self", "voice", "emotion", "perception", "embodiment"],
+      "oneliner": "Measuring how strong a real-time ‘happy’ modulation of your own voice can get before you notice it.",
+      "question": "How far can my own voice be shifted toward ‘happy’ before I notice — and is that limit the same for everyone?",
+      "motivation": [
+        "When a speaker’s voice is modulated in real time to sound more emotional and fed back to them, their own emotion can shift in the same direction. The effect disappears, however, when the speaker notices the modulation — even a slight sense that something is off.",
+        "A practical emotion-induction system therefore needs to know the range of modulation that goes unnoticed: the discrimination threshold for emotional voice modulation, and what it depends on."
+      ],
+      "method": [
+        "A real-time altered-auditory-feedback system (about 18 ms latency) based on the ‘happy’ modulation of Aucouturier and colleagues’ DAVID, with modulation strength controlled by a single parameter. University students (16 in the March 2026 report) read text aloud while hearing their own voice through the system.",
+        "Thresholds were measured with a 2-down–1-up staircase, with unmodulated catch trials. Individual factors — musical experience, how often people hear their own recorded voice, and self-related measures — were collected and analysed with the experimental conditions."
+      ],
+      "steps": [
+        { "t": "Speak", "d": "Read text aloud" },
+        { "t": "Modulate", "d": "Real-time ‘happy’ shift, ~18 ms" },
+        { "t": "Hear", "d": "Own voice, fed back" },
+        { "t": "Judge", "d": "“Was it modulated?”" },
+        { "t": "Adapt", "d": "2-down–1-up staircase" }
+      ],
+      "findings": [
+        "Discrimination thresholds varied widely between people and between conditions.",
+        "None of the collected individual factors explained the variation significantly within this experiment.",
+        "Some participants frequently reported their unmodulated voice as modulated — a reminder of how unstable self-voice perception can be.",
+        "A single modulation strength for everyone is hard to justify; practical systems likely need per-person adaptive calibration."
+      ],
+      "links": [
+        { "label": "PDF (Mar 2026, Japanese)", "url": "https://takamichi-lab.github.io/assets/pdf/paper/2026/nakamura26speasip_auditory-feedback-emotion.pdf" }
+      ],
+      "audio": [],
+      "pubs": ["nakamura26_slp_jun", "nakamura26_slp_mar"],
+      "palette": { "bg": "#5B7086", "ink": "#EEF0EA", "accent": "#E7CFA6", "label": "#E7CFA6" }
+    },
+
+    {
+      "slug": "commentary-delay",
+      "cat": "KF—003",
+      "short": "+Δt",
+      "title": "Measuring Time Delay Tolerance in Third-Person Live Commentary",
+      "subtitle": "How late can an automated commentator speak before viewers mind?",
+      "year": 2025,
+      "venue_short": "IEEE CoG 2025",
+      "role": "co",
+      "role_label": "Co-author (led by Ryosuke Matsushita)",
+      "authors": ["Ryosuke Matsushita", "Ryosuke Sakai", "Koki Fukuda", "Shinnosuke Takamichi", "Kota Iura", "Yuki Saito", "Graham Neubig", "Katsuhito Sudoh", "Hiroya Takamura", "Tatsuya Ishigaki"],
+      "venue_full": "IEEE Conference on Games (CoG), Aug. 2025 (short paper); Japanese version at IEICE Technical Committee on Speech, 2025",
+      "themes": ["Timing", "Generative audio"],
+      "concepts": ["human", "timing", "perception", "hci", "speech-synthesis"],
+      "oneliner": "A 727-viewer study of how much delay automated game commentary can carry before it stops feeling natural.",
+      "question": "How late can a commentator’s voice arrive after the moment it describes before viewers stop accepting it?",
+      "motivation": [
+        "Third-person game commentary helps viewers follow play. Automating it with video understanding and audio generation introduces delay between an event and the voice describing it — and how much delay viewers accept was unclear."
+      ],
+      "method": [
+        "A methodology for measuring acceptable delay, applied to Super Smash Bros. Ultimate with 727 participants. Delay tolerance is modelled with an unnormalized Gaussian function, and compared across viewer attributes and gameplay contexts."
+      ],
+      "steps": [
+        { "t": "Event", "d": "Something happens in play" },
+        { "t": "Delay", "d": "Commentary shifted by Δt" },
+        { "t": "Rate", "d": "Viewers judge acceptability" },
+        { "t": "Model", "d": "Unnormalized Gaussian tolerance" }
+      ],
+      "findings": [
+        "The average acceptable delay for this game was 3.71 seconds.",
+        "Tolerance depended on viewers’ experience with game commentary and on the content of the scene."
+      ],
+      "links": [
+        { "label": "PDF", "url": "https://takamichi-lab.github.io/assets/pdf/paper/2025/matsushita25cog_shortpaper_commentary_delay.pdf" },
+        { "label": "Slides", "url": "https://takamichi-lab.github.io/assets/pdf/slide/2025/matsushita25cog_shortpaper_commentary_delay.pdf" }
+      ],
+      "audio": [],
+      "pubs": ["matsushita25_cog", "matsushita25_sp"],
+      "palette": { "bg": "#AF5F48", "ink": "#F4ECDF", "accent": "#2B201B", "label": "#F4ECDF" }
+    },
+
+    {
+      "slug": "perceived-emotion-music",
+      "cat": "KF—002",
+      "short": "Perceived emotion",
+      "title": "Perceived-Emotion Mismatch in Text-to-Music",
+      "title_ja": "知覚感情の不整合：人間が作曲した音楽，音楽を記述したテキスト，テキスト楽音合成による音楽の比較",
+      "subtitle": "Comparing human-composed music, the text describing it, and the music generated from that text",
+      "year": 2025,
+      "venue_short": "IPSJ SIG-MUS",
+      "role": "co",
+      "role_label": "Co-author (led by Ryosuke Sakai)",
+      "authors": ["Ryosuke Sakai", "Koki Fukuda", "Ryosuke Matsushita", "Shinnosuke Takamichi", "Aiko Uemura"],
+      "venue_full": "IPSJ SIG on Music and Computer, 2025 (in Japanese)",
+      "themes": ["Emotion", "Generative audio"],
+      "concepts": ["human", "emotion", "perception", "context"],
+      "oneliner": "Do a piece of music, a text describing it, and the music a text-to-music model makes from that text evoke the same emotion?",
+      "question": "Does the emotion a listener perceives survive the trip from music to words and back to music?",
+      "motivation": [
+        "Text-to-music models are usually evaluated at the level of acoustic features or text–audio embeddings. But one reason people listen to music is to feel something — so agreement should also be measured at the level of perceived emotion."
+      ],
+      "method": [
+        "Listeners rated perceived emotion on Russell’s circumplex (valence and arousal) for three kinds of stimuli: human-composed music, a text prompt describing it, and the music a text-to-music model generated from that prompt. Listener attributes such as gender, age and instrument experience were also collected."
+      ],
+      "steps": [
+        { "t": "Music", "d": "Composed by people" },
+        { "t": "Text", "d": "Describing the music" },
+        { "t": "T2M", "d": "Generated from the text" },
+        { "t": "Rate", "d": "Valence × arousal" }
+      ],
+      "findings": [
+        "Text-to-music output spread along the valence axis about as widely as the text, but its medians shrank toward the origin on both valence and arousal.",
+        "Relative to the text, human-composed music and generated music shifted perceived emotion in different directions.",
+        "Listener attributes such as gender and instrument experience affected perceived emotion."
+      ],
+      "links": [
+        { "label": "PDF (Japanese)", "url": "https://takamichi-lab.github.io/assets/pdf/paper/2025/sakai25mus_perceptual-inconsistency.pdf" },
+        { "label": "Slides", "url": "https://takamichi-lab.github.io/assets/pdf/slide/2025/sakai25mus_music-emotion.pdf" }
+      ],
+      "audio": [],
+      "pubs": ["sakai25_mus"],
+      "palette": { "bg": "#22241F", "ink": "#ECE5D4", "accent": "#D98F6E", "label": "#8EA7BF" }
+    },
+
+    {
+      "slug": "elevate",
+      "cat": "KF—001",
+      "short": "ELEVATE",
+      "title": "ELEVATE",
+      "title_ja": "ELEVATE：学習者自身の自己聴取音声で聴く講義システム",
+      "subtitle": "A lecture system that lets learners listen in their own self-heard voice",
+      "year": 2025,
+      "venue_short": "IPSJ Interaction 2025",
+      "role": "lead",
+      "role_label": "First author",
+      "authors": ["Koki Fukuda", "Ryosuke Sakai", "Ryosuke Matsushita", "Yusuke Kunimi", "Shinnosuke Takamichi"],
+      "venue_full": "IPSJ Interaction 2025 (in Japanese)",
+      "themes": ["Self-voice", "Learning"],
+      "concepts": ["self", "voice", "agency", "ownership", "embodiment", "learning", "speech-synthesis"],
+      "oneliner": "An expert’s lecture, re-voiced in the learner’s own synthesized self-heard voice.",
+      "question": "If you hear a lecture in your own voice — the voice as you hear it when you speak — does it feel as if you are the one giving it?",
+      "acronym": "Enhanced Learning Experience with self-listening Voice-Adoptive Teaching Environment",
+      "motivation": [
+        "On-demand lectures are flexible but passive, and learners’ engagement and motivation are hard to sustain. Reading aloud and the self-reference effect are known to support memory, and hearing your own voice while speaking gives you a sense of agency over what you say.",
+        "ELEVATE asks whether some of this can be borrowed without speaking at all: what happens if a learner hears the lecture in a synthesized version of their own <em>self-heard</em> voice — the voice as it sounds from the inside, rather than as a recording?"
+      ],
+      "method": [
+        "The learner records about 23 minutes of read speech on their own smartphone (text unrelated to the lecture). A pseudo bone-conducted component is generated with a 4th-order Butterworth low-pass filter (800 Hz) and mixed with the recording; the learner chooses, by ear, the mix that sounds most like their voice as they hear it. A text-to-speech model (Style-Bert-VITS2 JP-Extra) is fine-tuned on the processed speech. The lecture is transcribed and segmented with Whisper (errors corrected by hand), re-synthesized sentence by sentence with speaking rate fitted to the original timing, and laid back over the slides.",
+        "In the evaluation, 15 participants watched a roughly 40-minute lecture on speech information processing: 5 in the learner’s own synthesized self-heard voice, 10 in the expert’s recorded voice. Measures included a 40-item recall test, psychological ownership (POS-J), sense-of-agency items, emotion items based on PANAS, and liking of the lecture."
+      ],
+      "steps": [
+        { "t": "Record", "d": "~23 min of read speech" },
+        { "t": "Self-heard", "d": "Low-pass mix, chosen by ear" },
+        { "t": "Fine-tune", "d": "TTS on the learner’s voice" },
+        { "t": "Re-voice", "d": "Transcribe, resynthesize, re-time" },
+        { "t": "Listen", "d": "The lecture, in your voice" }
+      ],
+      "findings": [
+        "Participants rated the synthesized self-heard voice higher on psychological ownership, significantly on two items — but ownership did not extend to the lecture content.",
+        "Sense-of-agency items such as “as if I were saying the words I heard” and “as if the voice came from inside my head” were significantly higher; “as if I were giving the lecture” showed a trend (p = 0.068).",
+        "Recall was 55.0% versus 48.5% on average, a difference that was not significant (p = 0.623).",
+        "The intervention group felt significantly less motivated and more uncomfortable. Hearing your own voice can cost motivation — the same discomfort the self-voice gap study later examined."
+      ],
+      "chart": "dumbbell",
+      "chart_data": {
+        "title": "Sense of agency over the lecture voice",
+        "subtitle": "Mean ratings, 1–7. Items translated from Japanese.",
+        "series": [
+          { "key": "a", "label": "Own self-heard voice", "n": 5 },
+          { "key": "b", "label": "Expert’s recorded voice", "n": 10 }
+        ],
+        "rows": [
+          { "label": "…as if I heard my own voice", "a": 4.20, "b": 1.20, "p": "0.010" },
+          { "label": "…as if I were saying the words I heard", "a": 4.20, "b": 1.30, "p": "0.016" },
+          { "label": "…as if the voice came from inside my head", "a": 3.00, "b": 1.10, "p": "0.041" },
+          { "label": "…as if I were giving the lecture myself", "a": 3.40, "b": 1.60, "p": "0.068" },
+          { "label": "…as if I heard an adjusted version of my voice", "a": 5.20, "b": 2.20, "p": "0.071" }
+        ],
+        "source": "Table 2 of Fukuda et al. (IPSJ Interaction 2025). Two-sided Mann–Whitney U tests; small sample (5 vs 10)."
+      },
+      "open_questions": [
+        "Can we synthesize a self-voice that keeps the sense of agency but is not unpleasant to hear?",
+        "Is the effect temporary — does the discomfort fade, or the novelty?",
+        "Do the voices that suit a lecture differ from listener to listener?"
+      ],
+      "links": [
+        { "label": "PDF (Japanese)", "url": "https://takamichi-lab.github.io/assets/pdf/paper/2025/fukuda25interaction_elevate.pdf" },
+        { "label": "Presentation (PDF)", "url": "https://takamichi-lab.github.io/assets/pdf/slide/2025/fukuda25interaction.pdf" }
+      ],
+      "audio": [],
+      "pubs": ["fukuda25_interaction"],
+      "palette": { "bg": "#2E4335", "ink": "#EDE6D3", "accent": "#C9A46A", "label": "#C9A46A" }
+    }
+  ],
+
+  "publications": [
+    {
+      "id": "fukuda26_interspeech", "group": "international", "year": 2026, "date": "Sep. 2026",
+      "authors": ["Koki Fukuda*", "Shinnosuke Takamichi*"],
+      "title": "What Makes Us Hate Our Own Voice? Large-scale Experiments on Playback–Imagery Gaps and Individual–Speech Feature Effects",
+      "venue": "Proc. Interspeech 2026", "detail": "pp. 3538–3542, Sydney, Australia",
+      "note": "*Equal contribution.",
+      "project": "self-voice-gap",
+      "links": [
+        { "label": "Paper", "url": "https://www.isca-archive.org/interspeech_2026/fukuda26_interspeech.html" },
+        { "label": "PDF", "url": "https://www.isca-archive.org/interspeech_2026/fukuda26_interspeech.pdf" },
+        { "label": "DOI", "url": "https://doi.org/10.21437/Interspeech.2026-973" },
+        { "label": "Code", "url": "https://github.com/takamichi-lab/selfvoice-playback-imagery-gap" }
+      ],
+      "bibtex": "@inproceedings{fukuda26_interspeech,\n  title     = {{What Makes Us Hate Our Own Voice? Large-scale experiments on Playback--Imagery Gaps and Individual--Speech Feature Effects}},\n  author    = {Koki Fukuda and Shinnosuke Takamichi},\n  year      = {2026},\n  booktitle = {{Interspeech 2026}},\n  pages     = {3538--3542},\n  doi       = {10.21437/Interspeech.2026-973},\n  issn      = {2958-1796},\n}"
+    },
+    {
+      "id": "matsushita25_cog", "group": "international", "year": 2025, "date": "Aug. 2025",
+      "authors": ["Ryosuke Matsushita", "Ryosuke Sakai", "Koki Fukuda", "Shinnosuke Takamichi", "Kota Iura", "Yuki Saito", "Graham Neubig", "Katsuhito Sudoh", "Hiroya Takamura", "Tatsuya Ishigaki"],
+      "title": "Measuring Time Delay Tolerance in Third-Person Live Commentary for Super Smash Bros. Ultimate",
+      "venue": "IEEE Conference on Games (CoG)", "detail": "short paper",
+      "project": "commentary-delay",
+      "links": [
+        { "label": "PDF", "url": "https://takamichi-lab.github.io/assets/pdf/paper/2025/matsushita25cog_shortpaper_commentary_delay.pdf" },
+        { "label": "Slides", "url": "https://takamichi-lab.github.io/assets/pdf/slide/2025/matsushita25cog_shortpaper_commentary_delay.pdf" }
+      ],
+      "bibtex": "@inproceedings{matsushita25cog_time-delay-tolerance,\n  title     = {Measuring Time Delay Tolerance in Third-Person Live Commentary for Super Smash Bros. Ultimate},\n  author    = {Matsushita, Ryosuke and Sakai, Ryosuke and Fukuda, Koki and Takamichi, Shinnosuke and Iura, Kota and Saito, Yuki and Neubig, Graham and Sudoh, Katsuhito and Takamura, Hiroya and Ishigaki, Tatsuya},\n  booktitle = {IEEE Conference on Games},\n  month     = aug,\n  year      = {2025},\n}"
+    },
+    {
+      "id": "fukuda26_slp", "group": "domestic", "year": 2026, "date": "2026年6月",
+      "authors": ["福田 航希", "高道 慎之介"],
+      "title": "「自分の声，こんなに変だった？」――自己音声の再生・想像ギャップと個人特性・音声特徴の影響に関する大規模実験",
+      "title_en": "“Did my voice really sound this strange?” A large-scale experiment on the playback–imagery gap in self-voice and the effects of individual traits and speech features",
+      "venue": "情報処理学会 音声言語処理研究会", "venue_en": "IPSJ SIG on Spoken Language Processing",
+      "project": "self-voice-gap",
+      "links": [],
+      "bibtex": "@inproceedings{fukuda26muslp_self-voice-gap,\n  title     = {「自分の声，こんなに変だった？」――自己音声の再生・想像ギャップと個人特性・音声特徴の影響に関する大規模実験},\n  author    = {福田, 航希 and 高道, 慎之介},\n  booktitle = {情報処理学会 音声言語処理研究会},\n  month     = jun,\n  year      = {2026},\n}"
+    },
+    {
+      "id": "nakamura26_slp_jun", "group": "domestic", "year": 2026, "date": "2026年6月",
+      "authors": ["中村 颯", "福田 航希", "高道 慎之介", "大畑 龍"],
+      "title": "Altered auditory feedback における感情的音声変調の弁別閾測定",
+      "title_en": "Measuring discrimination thresholds for emotional voice modulation in altered auditory feedback",
+      "venue": "情報処理学会 音声言語処理研究会", "venue_en": "IPSJ SIG on Spoken Language Processing",
+      "project": "aaf-emotion-threshold",
+      "links": [],
+      "bibtex": "@inproceedings{nakamura26muslp_aaf-threshold,\n  title     = {Altered auditory feedback における感情的音声変調の弁別閾測定},\n  author    = {中村, 颯 and 福田, 航希 and 高道, 慎之介 and 大畑, 龍},\n  booktitle = {情報処理学会 音声言語処理研究会},\n  month     = jun,\n  year      = {2026},\n}"
+    },
+    {
+      "id": "nakamura26_slp_mar", "group": "domestic", "year": 2026, "date": "2026年3月",
+      "authors": ["中村 颯", "福田 航希", "高道 慎之介", "大畑 龍"],
+      "title": "Altered auditory feedbackに基づく感情誘導における音声特徴量弁別閾の調査",
+      "title_en": "Investigating discrimination thresholds of speech features for emotion induction with altered auditory feedback",
+      "venue": "情報処理学会 音声言語処理研究会", "venue_en": "IPSJ SIG on Spoken Language Processing",
+      "project": "aaf-emotion-threshold",
+      "links": [
+        { "label": "PDF", "url": "https://takamichi-lab.github.io/assets/pdf/paper/2026/nakamura26speasip_auditory-feedback-emotion.pdf" }
+      ],
+      "bibtex": "@inproceedings{nakamura26speasip_auditory-feedback-emotion,\n  title     = {Altered auditory feedbackに基づく感情誘導における音声特徴量弁別閾の調査},\n  author    = {中村, 颯 and 福田, 航希 and 高道, 慎之介 and 大畑, 龍},\n  booktitle = {情報処理学会 音声言語処理研究会},\n  month     = mar,\n  year      = {2026},\n}"
+    },
+    {
+      "id": "matsushita25_sp", "group": "domestic", "year": 2025, "date": "2025",
+      "authors": ["松下 嶺佑", "阪井 瞭介", "福田 航希", "高道 慎之介", "井浦 昂太", "齋藤 佑樹", "ニュービッグ グラム", "須藤 克仁", "高村 大也", "石垣 達也"],
+      "title": "三人称ゲーム実況音声に対する時間遅延許容量の測定",
+      "title_en": "Measuring time-delay tolerance for third-person game commentary speech",
+      "venue": "電子情報通信学会 音声研究会", "venue_en": "IEICE Technical Committee on Speech",
+      "project": "commentary-delay",
+      "links": [
+        { "label": "PDF", "url": "https://takamichi-lab.github.io/assets/pdf/paper/2025/matsushita25speasip_delay-tolerance.pdf" },
+        { "label": "Slides", "url": "https://takamichi-lab.github.io/assets/pdf/slide/2025/matsushita25slp03_commentary-delay.pdf" }
+      ],
+      "bibtex": "@inproceedings{matsushita25speasip_delay-tolerance,\n  title     = {三人称ゲーム実況音声に対する時間遅延許容量の測定},\n  author    = {松下, 嶺佑 and 阪井, 瞭介 and 福田, 航希 and 高道, 慎之介 and 井浦, 昂太 and 齋藤, 佑樹 and ニュービッグ, グラム and 須藤, 克仁 and 高村, 大也 and 石垣, 達也},\n  booktitle = {電子情報通信学会 音声研究会},\n  year      = {2025},\n}"
+    },
+    {
+      "id": "sakai25_mus", "group": "domestic", "year": 2025, "date": "2025",
+      "authors": ["阪井 瞭介", "福田 航希", "松下 嶺佑", "高道 慎之介", "植村 あい子"],
+      "title": "知覚感情の不整合：人間が作曲した音楽，音楽を記述したテキスト，テキスト楽音合成による音楽の比較",
+      "title_en": "Perceived-emotion inconsistency: comparing human-composed music, text describing music, and music from text-to-music synthesis",
+      "venue": "情報処理学会 音楽情報科学研究会", "venue_en": "IPSJ SIG on Music and Computer",
+      "project": "perceived-emotion-music",
+      "links": [
+        { "label": "PDF", "url": "https://takamichi-lab.github.io/assets/pdf/paper/2025/sakai25mus_perceptual-inconsistency.pdf" },
+        { "label": "Slides", "url": "https://takamichi-lab.github.io/assets/pdf/slide/2025/sakai25mus_music-emotion.pdf" }
+      ],
+      "bibtex": "@inproceedings{sakai25mus_perceptual-inconsistency,\n  title     = {知覚感情の不整合：人間が作曲した音楽，音楽を記述したテキスト，テキスト楽音合成による音楽の比較},\n  author    = {阪井, 瞭介 and 福田, 航希 and 松下, 嶺佑 and 高道, 慎之介 and 植村, あい子},\n  booktitle = {情報処理学会 音楽情報科学研究会},\n  year      = {2025},\n}"
+    },
+    {
+      "id": "fukuda25_interaction", "group": "domestic", "year": 2025, "date": "2025",
+      "authors": ["福田 航希", "阪井 瞭介", "松下 嶺佑", "國見 友亮", "高道 慎之介"],
+      "title": "ELEVATE：学習者自身の自己聴取音声で聴く講義システム",
+      "title_en": "ELEVATE: a lecture system that lets learners listen in their own self-heard voice",
+      "venue": "情報処理学会 インタラクション2025", "venue_en": "IPSJ Interaction 2025",
+      "project": "elevate",
+      "links": [
+        { "label": "PDF", "url": "https://takamichi-lab.github.io/assets/pdf/paper/2025/fukuda25interaction_elevate.pdf" },
+        { "label": "Presentation (PDF)", "url": "https://takamichi-lab.github.io/assets/pdf/slide/2025/fukuda25interaction.pdf" }
+      ],
+      "bibtex": "@inproceedings{fukuda25interaction_elevate,\n  title     = {ELEVATE：学習者自身の自己聴取音声で聴く講義システム},\n  author    = {福田, 航希 and 阪井, 瞭介 and 松下, 嶺佑 and 國見, 友亮 and 高道, 慎之介},\n  booktitle = {情報処理学会 インタラクション},\n  year      = {2025},\n}"
+    }
+  ],
+
+  "notes": [],
+
+  "tools": [
+    { "name": "Paper EasyReader", "url": "https://github.com/Clionenene/paper-easyreader", "desc": "Read papers one card at a time, with a one-line summary, notes and spaced review.", "stack": "TypeScript" },
+    { "name": "EasyWriter", "url": "https://github.com/Clionenene/easywriter", "desc": "Breaks a paper or proposal into small, actionable writing tasks.", "stack": "TypeScript" }
+  ]
+}
