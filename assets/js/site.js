@@ -3,6 +3,23 @@
 (() => {
   "use strict";
   const $ = (s, el = document) => el.querySelector(s);
+  const JA = document.documentElement.lang === "ja";
+  const T = JA ? {
+    copied: "コピーしました", manual: "選択してコピー", pause: "❚❚ 一時停止",
+    core: "中心となる概念", concept: "概念", connected: "つながる問い", related: "関連する研究",
+    show: "ディスコグラフィで見る ↓", reset: "地図を元に戻す", open: "研究ページを開く →",
+    record: "レコード", touches: "このレコードが触れる問い",
+    linkedC: (n, x) => `地図から：「${x}」に触れるレコード ${n}枚`, linkedP: (c, x) => `地図から：${c} ${x}`,
+    q: (x) => x,
+  } : {
+    copied: "Copied", manual: "Select & copy", pause: "❚❚ Pause",
+    core: "Core concept", concept: "Concept", connected: "Connected ideas", related: "Related research",
+    show: "Show in discography ↓", reset: "Reset map", open: "Open project page →",
+    record: "Record", touches: "Touches these ideas",
+    linkedC: (n, x) => `Linked from the map: ${n} record${n === 1 ? "" : "s"} touching ${x}`, linkedP: (c, x) => `Linked from the map: ${c} ${x}`,
+    q: (x) => `“${x}”`,
+  };
+
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -46,7 +63,7 @@
         s.removeAllRanges();
       }
       const old = b.textContent;
-      b.textContent = ok ? "Copied" : "Select & copy";
+      b.textContent = ok ? T.copied : T.manual;
       setTimeout(() => { b.textContent = old; }, 1600);
     });
   });
@@ -85,10 +102,19 @@
       if (player) player.pause();
       player = new Audio(b.dataset.src);
       playing = b;
-      b.textContent = "❚❚ Pause";
+      b.textContent = T.pause;
       player.addEventListener("pause", () => { b.textContent = label; if (playing === b) playing = null; });
       player.addEventListener("ended", () => { b.textContent = label; playing = null; });
       player.play().catch(() => { b.textContent = label; playing = null; });
+    });
+  });
+
+  /* ---------- language switch keeps your place on the map ---------- */
+  $$(".lang-switch").forEach((a) => {
+    a.addEventListener("click", () => {
+      const u = new URL(a.href, location.href);
+      u.search = location.search; u.hash = location.hash;
+      a.href = u.toString();
     });
   });
 
@@ -247,10 +273,10 @@
   function actions(extra) {
     const box = el("div", "panel__actions");
     if (extra) box.append(extra);
-    const show = el("button", null, "Show in discography ↓");
+    const show = el("button", null, T.show);
     show.type = "button";
     show.addEventListener("click", () => document.getElementById("discography").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
-    const reset = el("button", null, "Reset map");
+    const reset = el("button", null, T.reset);
     reset.type = "button";
     reset.addEventListener("click", () => select(null));
     box.append(show, reset);
@@ -265,29 +291,29 @@
       const c = C.get(id);
       const projs = D.projects.filter((p) => p.concepts.includes(id));
       panelContent.append(
-        el("p", "panel__kicker mono", c.kind === "core" ? "Core concept" : "Concept"),
+        el("p", "panel__kicker", c.kind === "core" ? T.core : T.concept),
         el("h3", "panel__title", c.full || c.label),
-        el("p", "panel__q", `“${c.question}”`),
+        el("p", "panel__q", T.q(c.question)),
         el("p", "panel__lead", c.lead),
-        el("p", "panel__sub", "Connected ideas"),
+        el("p", "panel__sub", T.connected),
         chips(Array.from(adj.get(id))),
       );
       if (projs.length) {
         const ul = el("ul", "panel__records");
         projs.forEach((p) => ul.append(recordItem(p)));
-        panelContent.append(el("p", "panel__sub", `Related research · ${projs.length}`), ul);
+        panelContent.append(el("p", "panel__sub", `${T.related} · ${projs.length}`), ul);
       }
       panelContent.append(actions());
     } else {
       const p = PR.get(id);
-      const open = el("a", null, "Open project page →");
+      const open = el("a", null, T.open);
       open.href = `projects/${p.slug}/`;
       panelContent.append(
-        el("p", "panel__kicker mono", `Record ${p.cat} · ${p.year} · ${p.venue}`),
+        el("p", "panel__kicker", `${T.record} ${p.cat} · ${p.year} · ${p.venue}`),
         el("h3", "panel__title", p.title),
-        el("p", "panel__q", `“${p.question}”`),
+        el("p", "panel__q", T.q(p.question)),
         el("p", "panel__lead", p.oneliner),
-        el("p", "panel__sub", "Touches these ideas"),
+        el("p", "panel__sub", T.touches),
         chips(p.concepts),
         actions(open),
       );
@@ -310,9 +336,9 @@
     else if (C.has(id)) {
       const c = C.get(id);
       const slugs = D.projects.filter((p) => p.concepts.includes(id)).map((p) => p.slug);
-      linkRecords(slugs, `Linked from the map: ${slugs.length} record${slugs.length === 1 ? "" : "s"} touching ${c.full || c.label}`);
+      linkRecords(slugs, T.linkedC(slugs.length, c.full || c.label));
     } else {
-      linkRecords([id], `Linked from the map: ${PR.get(id).cat} ${PR.get(id).title}`);
+      linkRecords([id], T.linkedP(PR.get(id).cat, PR.get(id).title));
     }
     if (opts.focus && id && nodeById.get(id)) nodeById.get(id).focus({ preventScroll: true });
     if (!opts.silent) {

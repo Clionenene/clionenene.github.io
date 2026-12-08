@@ -9,19 +9,22 @@ questions, a **Research Discography** of projects (each with a sleeve drawn in c
 
 ## Editing
 
-All content lives in [`data/site.json`](data/site.json). Edit it, then rebuild:
+All content lives in [`data/site.json`](data/site.json) (English). Japanese text lives in
+[`data/ja.json`](data/ja.json), keyed by concept id / project slug / publication id; anything not
+translated there falls back to English. English pages are built at `/`, Japanese pages at `/ja/`,
+and every page links to its counterpart. Edit, then rebuild:
 
 ```sh
 python scripts/build.py      # Python 3.12+, standard library only
 ```
 
-This regenerates `index.html`, `publications/`, `projects/<slug>/` and `404.html`. Commit the
+This regenerates `index.html`, `publications/`, `projects/<slug>/`, the same under `ja/`, and `404.html`. Commit the
 generated files too — GitHub Pages serves them as they are (no Jekyll; see `.nojekyll`).
 
 | To… | Edit in `data/site.json` |
 |---|---|
 | Add a paper | `publications` (and link it from a project's `pubs`) |
-| Add a project / record | `projects` — needs a sleeve function in `JACKETS` in `scripts/build.py` |
+| Add a project / record | `projects` — needs a sleeve function in `JACKETS` in `scripts/sleeves.py` |
 | Change a question on the map | `concepts[].question` / `lead` |
 | Move a node | `concepts[].x`, `y` (map is 1000 × 720), label side `lp`: `r`, `l`, `t`, `b`, `bl` |
 | Connect ideas | `edges`; a project's links come from its `concepts` |
@@ -43,4 +46,5 @@ Then open <http://localhost:8000/>.
 
 - `assets/css/site.css` — design system (paper, ink, three accents; Newsreader / IBM Plex)
 - `assets/js/site.js` — map tracing & selection, discography filters and linking, BibTeX copy, chart tooltips
-- `scripts/build.py` — generator, sleeve artwork, map layout, charts
+- `scripts/build.py` — generator (both languages), map layout, charts
+- `scripts/sleeves.py` — record sleeve artwork

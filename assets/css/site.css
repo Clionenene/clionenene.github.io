@@ -1,4 +1,4 @@
-/* Koki Fukuda — site styles
+/* Koki Fukuda — site styles (English + Japanese)
    An academic portfolio meets an independent record store.
    Paper, ink, and three quiet accents; each record brings its own colour. */
 
@@ -103,7 +103,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   font-variation-settings: "opsz" 72;
   margin-left: -.04em;
 }
-.hero__ja { writing-mode: vertical-rl; font-family: var(--jp); font-size: clamp(.85rem, 1.4vw, 1.05rem); letter-spacing: .5em; color: var(--muted); margin: .4em 0 0; }
+.hero__side { writing-mode: vertical-rl; font-family: var(--jp); font-size: clamp(.85rem, 1.4vw, 1.05rem); letter-spacing: .5em; color: var(--muted); margin: .4em 0 0; }
 .hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px clamp(16px, 2.5vw, 32px); margin-top: clamp(36px, 6vw, 72px); padding-top: 22px; border-top: 1px solid var(--ink); }
 .hero__question { grid-column: 1 / span 6; font-family: var(--serif); font-style: italic; font-weight: 350; font-size: clamp(1.65rem, 3vw, 2.55rem); line-height: 1.14; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
 .hero__intro { grid-column: 7 / span 3; font-size: 1rem; color: var(--ink-2); }
@@ -462,3 +462,101 @@ figcaption { font-size: .85rem; color: var(--muted); margin-top: .7rem; }
 .colophon p { margin: 0; }
 @media (max-width: 860px) { .colophon__inner { grid-template-columns: minmax(0, 1fr); } }
 .notfound { padding: clamp(64px, 10vw, 160px) var(--gutter); min-height: 50vh; }
+
+
+/* =====================================================================
+   Refinements: fewer machine-made tics (tracked mono capitals, section
+   numbers), a composed first screen, and Japanese typography.
+   ===================================================================== */
+
+/* labels speak in sentence case, in the text face */
+.label, .panel__kicker, .panel__sub, .filter-group__label, .contact dt, .toc p, .map-list__concept {
+  font-family: var(--sans); font-size: .84rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-2);
+}
+.panel__hint, .panel__legend, .record__tags, .crumbs, .project__art-note, .chart__table summary, .design thead th, .toc {
+  font-family: var(--sans); letter-spacing: 0; text-transform: none;
+}
+.panel__hint, .project__art-note { font-size: .84rem; }
+.panel__legend { font-size: .9rem; }
+.record__tags { font-size: .84rem; color: var(--muted); }
+.design thead th { font-size: .8rem; font-weight: 500; }
+.toc { font-size: .9rem; }
+.crumbs { font-size: .9rem; }
+.crumbs .mono { font-size: .78rem; }
+.project__meta { font-size: .88rem; align-items: baseline; }
+.contact dt { color: var(--muted); font-weight: 400; }
+
+/* navigation: quiet text links, language switch set apart */
+.nav a { font-family: var(--sans); font-size: .9rem; letter-spacing: 0; text-transform: none; }
+.nav ul { align-items: center; }
+.nav__lang { padding-left: clamp(12px, 2vw, 24px); border-left: 1px solid var(--rule); }
+.nav .lang-switch { color: var(--ink); }
+.nav .lang-switch:hover { color: var(--terra); border-bottom-color: var(--terra); }
+
+/* section heads: title and its standfirst, no numbering */
+.section__title { grid-column: 1 / span 7; }
+.section__dek { grid-column: 8 / span 5; align-self: end; }
+
+/* hero: name and the three-word map share the first screen */
+.hero__top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
+.hero__kicker { font-family: var(--sans); font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.hero__side { writing-mode: vertical-rl; font-family: var(--jp); font-size: clamp(.85rem, 1.4vw, 1.05rem); letter-spacing: .45em; color: var(--muted); margin: .4em 0 0; }
+.triad { grid-column: auto; width: 100%; max-width: 470px; justify-self: end; margin: 0 0 clamp(8px, 2vw, 28px); }
+.triad__link { font-size: clamp(1.2rem, 2vw, 1.75rem); }
+.triad__twig { fill: none; stroke: var(--ink); stroke-width: 1; opacity: .22; }
+.triad__bud { fill: var(--paper); stroke: var(--ink); stroke-width: 1; opacity: .4; }
+.triad figcaption { font-family: var(--sans); font-size: .84rem; bottom: -2.4rem; }
+.hero__question { grid-column: 1 / span 7; }
+.hero__intro { grid-column: 9 / span 4; }
+.hero__aff { font-family: var(--sans); font-size: .95rem; letter-spacing: 0; color: var(--ink); }
+.paths { list-style: none; }
+.paths a { grid-template-columns: minmax(0, 1fr) auto; }
+.paths__desc { grid-column: 1; }
+.paths__arrow { grid-column: 2; }
+@media (max-width: 960px) {
+  .hero__top { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .triad { justify-self: start; max-width: 360px; margin: 1.6rem 0 2.6rem; }
+  .hero__question { grid-column: 1 / -1; }
+  .hero__intro { grid-column: 1 / span 9; }
+  .section__title { grid-column: 1 / -1; }
+  .section__dek { grid-column: 1 / span 10; }
+}
+@media (max-width: 640px) {
+  .triad { justify-self: center; width: min(100%, 300px); }
+  .hero__intro, .section__dek { grid-column: 1 / -1; }
+}
+
+/* numbered things use quiet serif numerals */
+.findings li::before { font-family: var(--serif); font-size: 1.05rem; color: var(--muted); filter: none; top: .85rem; }
+.flow__no { font-family: var(--serif); font-size: 1rem; }
+.pubgroup__title .count { font-family: var(--mono); font-size: .8rem; }
+.scroll { overflow-x: auto; }
+
+/* ---------- Japanese ---------- */
+html[lang="ja"] { --serif: "Newsreader", "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; font-synthesis-style: none; }
+html[lang="ja"] body { font-size: 16px; line-height: 1.85; }
+html[lang="ja"] .hero__name { font-weight: 500; letter-spacing: .04em; line-height: 1; font-size: clamp(4rem, 12.5vw, 10rem); margin-left: 0; }
+html[lang="ja"] .hero__side { font-family: var(--serif); letter-spacing: .3em; font-size: clamp(.9rem, 1.3vw, 1.05rem); }
+html[lang="ja"] .hero__question, html[lang="ja"] .project__q { font-weight: 500; line-height: 1.55; letter-spacing: .02em; }
+html[lang="ja"] .hero__question { font-size: clamp(1.4rem, 2.5vw, 2.1rem); }
+html[lang="ja"] .project__q { font-size: clamp(1.5rem, 2.8vw, 2.3rem); max-width: 30em; }
+html[lang="ja"] .section__title, html[lang="ja"] .project__title, html[lang="ja"] .pubpage__title,
+html[lang="ja"] .panel__title, html[lang="ja"] .related__title, html[lang="ja"] .pubgroup__title, html[lang="ja"] .prose h2 {
+  font-weight: 500; letter-spacing: .03em; line-height: 1.25;
+}
+html[lang="ja"] .section__title { font-size: clamp(2rem, 4.2vw, 3.4rem); }
+html[lang="ja"] .project__title { font-size: clamp(2rem, 4vw, 3.4rem); }
+html[lang="ja"] .pubpage__title { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+html[lang="ja"] .panel__q, html[lang="ja"] .map-list__q, html[lang="ja"] .map-list__cq, html[lang="ja"] .oq li,
+html[lang="ja"] .notes__empty, html[lang="ja"] .project__subtitle, html[lang="ja"] .about__bio p:first-child {
+  line-height: 1.65; letter-spacing: .02em;
+}
+html[lang="ja"] .panel__q { font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
+html[lang="ja"] .record__title { font-size: 1.25rem; line-height: 1.4; letter-spacing: .02em; }
+html[lang="ja"] .paths__title, html[lang="ja"] .tools a, html[lang="ja"] .contact dd { letter-spacing: .02em; }
+html[lang="ja"] .node__label { letter-spacing: .04em; }
+html[lang="ja"] .node--core .node__label { font-size: 28px; font-weight: 500; }
+html[lang="ja"] .node--concept .node__label { font-size: 17px; }
+html[lang="ja"] .prose p, html[lang="ja"] .findings li { text-align: justify; text-justify: inter-character; }
+html[lang="ja"] .hero__question, html[lang="ja"] .project__q, html[lang="ja"] .section__title, html[lang="ja"] .project__title,
+html[lang="ja"] .panel__q, html[lang="ja"] .record__title, html[lang="ja"] .project__subtitle, html[lang="ja"] .paths__title { word-break: auto-phrase; }
