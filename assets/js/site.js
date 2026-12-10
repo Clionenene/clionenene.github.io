@@ -10,14 +10,14 @@
     show: "ディスコグラフィで見る ↓", reset: "地図を元に戻す", open: "研究ページを開く →",
     record: "レコード", touches: "このレコードが触れる問い",
     linkedC: (n, x) => `地図から：「${x}」に触れるレコード ${n}枚`, linkedP: (c, x) => `地図から：${c} ${x}`,
-    q: (x) => x,
+    q: (x) => x, nowPlaying: "再生中：",
   } : {
     copied: "Copied", manual: "Select & copy", pause: "❚❚ Pause",
     core: "Core concept", concept: "Concept", connected: "Connected ideas", related: "Related research",
     show: "Show in discography ↓", reset: "Reset map", open: "Open project page →",
     record: "Record", touches: "Touches these ideas",
     linkedC: (n, x) => `Linked from the map: ${n} record${n === 1 ? "" : "s"} touching ${x}`, linkedP: (c, x) => `Linked from the map: ${c} ${x}`,
-    q: (x) => `“${x}”`,
+    q: (x) => `“${x}”`, nowPlaying: "Now playing:",
   };
 
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -117,6 +117,25 @@
       a.href = u.toString();
     });
   });
+
+  /* ---------- small screens: the nav scrolls sideways; fade its edge while more is hidden ---------- */
+  const navEl = $(".nav");
+  if (navEl) {
+    const edge = () => navEl.classList.toggle("has-more", navEl.scrollWidth - navEl.clientWidth - navEl.scrollLeft > 4);
+    edge();
+    navEl.addEventListener("scroll", edge, { passive: true });
+    window.addEventListener("resize", edge);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(edge);
+  }
+
+  /* ---------- touch screens: the record nearest the middle of the screen plays ---------- */
+  const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && matchMedia("(hover: none)").matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.closest(".record").classList.toggle("in-view", e.isIntersecting));
+    }, { rootMargin: "-30% 0px -30% 0px" });
+    $$(".record__art").forEach((a) => io.observe(a));
+  }
 
   /* ---------- deep links: re-align once web fonts have changed the layout ---------- */
   if (location.hash.length > 1 && document.fonts && document.fonts.ready) {
@@ -280,6 +299,12 @@
     reset.type = "button";
     reset.addEventListener("click", () => select(null));
     box.append(show, reset);
+    const tpl = $(".shuffle--map");
+    if (tpl) {
+      const again = tpl.cloneNode(true);
+      again.addEventListener("click", () => shuffleMap(again));
+      box.append(again);
+    }
     return box;
   }
 
@@ -401,6 +426,35 @@
       document.getElementById("curiosity").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   });
+
+  /* ---------- shuffle ---------- */
+  const pick = (list, not) => {
+    const pool = list.length > 1 ? list.filter((x) => x !== not) : list;
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
+  const turn = (b) => { b.classList.toggle("is-turning"); };
+
+  // discography: pull a record at random from the ones the filters leave visible
+  const nowPlaying = $("[data-now-playing]");
+  let playingRec = null;
+  $$(".shuffle--crate").forEach((b) => b.addEventListener("click", () => {
+    const visible = records.filter((r) => !r.hidden);
+    if (!visible.length) return;
+    turn(b);
+    const r = pick(visible, playingRec);
+    records.forEach((x) => x.classList.toggle("is-playing", x === r));
+    playingRec = r;
+    const p = PR.get(r.dataset.slug);
+    if (nowPlaying) nowPlaying.textContent = `${T.nowPlaying} ${p.cat} — ${p.title}`;
+    r.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" });
+  }));
+
+  // map: jump to a question at random
+  function shuffleMap(b) {
+    turn(b);
+    select(pick(D.concepts.map((c) => c.id), selected), { focus: true });
+  }
+  $$(".shuffle--map").forEach((b) => b.addEventListener("click", () => shuffleMap(b)));
 
   // arriving from a project page: ?node=… or ?project=…
   const params = new URLSearchParams(location.search);

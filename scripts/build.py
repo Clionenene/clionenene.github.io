@@ -61,6 +61,7 @@ UI = {
         "disc_dek": "Every project, pressed as a record. Each sleeve is drawn from the idea of the study — concept art, not data. Open a record for the full project page.",
         "filter_aria": "Filter records", "theme": "Theme", "year": "Year", "view": "View", "sleeves": "Sleeves", "list": "List",
         "clear": "Clear", "empty": "No records match these filters.", "reset": "Reset filters",
+        "shuffle": "Shuffle", "shuffle_aria": "Pull a record at random", "shuffle_map": "Shuffle a question",
         "lead": "First author", "co": "Co-author",
         "play": "Play", "play_aria": "Play audio demo: {x}",
         "sleeve_aria": "Sleeve artwork for {x} (concept art)",
@@ -118,6 +119,7 @@ UI = {
         "disc_dek": "研究をレコードとして並べました．ジャケットは各研究のアイデアから描いたもので，データではなくコンセプトアートです．レコードを開くと詳しいページに移ります．",
         "filter_aria": "レコードの絞り込み", "theme": "テーマ", "year": "年", "view": "表示", "sleeves": "ジャケット", "list": "リスト",
         "clear": "解除", "empty": "条件に合うレコードはありません．", "reset": "絞り込みを解除",
+        "shuffle": "シャッフル", "shuffle_aria": "レコードをランダムに1枚選ぶ", "shuffle_map": "問いをシャッフル",
         "lead": "筆頭著者", "co": "共著",
         "play": "再生", "play_aria": "音声デモを再生：{x}",
         "sleeve_aria": "「{x}」のジャケット（コンセプトアート）",
@@ -355,6 +357,16 @@ def ext_links(links, cls="links"):
     return f'<ul class="{cls}">{items}</ul>'
 
 
+SHUFFLE_ICON = ('<svg class="shuffle__icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">'
+                '<path d="M2 6h3c2.5 0 3.5 1.5 5 4s2.5 4 5 4h3M2 14h3c1.4 0 2.3-.5 3-1.3M12 7.3c.7-.8 1.6-1.3 3-1.3h3'
+                'M16 3.5 18.5 6 16 8.5M16 11.5 18.5 14 16 16.5"/></svg>')
+
+
+def shuffle_button(cls, label, aria=None):
+    a = f' aria-label="{esc(aria)}"' if aria else ""
+    return f'<button class="shuffle {cls}" type="button"{a}>{SHUFFLE_ICON}<span>{esc(label)}</span></button>'
+
+
 def record_html(p, home, heading="h3"):
     themes = " ".join(slugify(x) for x in p["themes"])
     tags = " · ".join(esc(DATA["theme_labels"][x]) for x in p["themes"])
@@ -368,7 +380,7 @@ def record_html(p, home, heading="h3"):
         f'<li class="record" data-slug="{p["slug"]}" data-year="{p["year"]}" data-themes="{themes}" data-concepts="{" ".join(p["concepts"])}" data-role="{p["role"]}">'
         f'<article class="record__inner">'
         f'<a class="record__art" href="{url}" tabindex="-1" aria-hidden="true">'
-        f'<span class="record__disc" style="--label:{p["palette"]["label"]}"></span>'
+        f'<span class="record__disc" style="--label:{p["palette"]["label"]}"><span class="record__spin"></span></span>'
         f'<span class="record__sleeve">{jacket(p, label=False)}</span></a>'
         f'<div class="record__meta">'
         f'<p class="record__cat mono"><span>{esc(p["cat"])}</span><span>{p["year"]}</span><span>{esc(p["venue_short"])}</span></p>'
@@ -529,8 +541,8 @@ def shell(*, title, desc, body, path, depth, current=None):
         nav.append(f'<li><a href="{url}"{cur}>{label}</a></li>')
     other = "ja" if LANG == "en" else "en"
     other_url = (root + LANGS[other] + path) if depth >= 0 else "/" + LANGS[other]
-    nav.append(f'<li class="nav__lang"><a class="lang-switch" href="{other_url}" hreflang="{other}" lang="{other}" '
-               f'aria-label="{t("switch_label")}">{t("switch")}</a></li>')
+    lang_link = (f'<a class="lang-switch" href="{other_url}" hreflang="{other}" lang="{other}" '
+                 f'aria-label="{t("switch_label")}">{t("switch")}</a>')
     alts = "".join(f'<link rel="alternate" hreflang="{lg}" href="{SITE}{pre}{path}">' for lg, pre in LANGS.items())
     alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">'
     canonical = SITE + LANGS[LANG] + path
@@ -561,6 +573,7 @@ def shell(*, title, desc, body, path, depth, current=None):
   <div class="masthead__inner">
     <a class="masthead__name" href="{home or './'}">{esc(P['name'] if LANG == 'en' else P['name_ja'])}</a>
     <nav class="nav" aria-label="Primary"><ul>{''.join(nav)}</ul></nav>
+    {lang_link}
   </div>
 </header>
 <main id="main">
@@ -651,6 +664,7 @@ def index_page():
     <li><span class="lg lg--record"></span>{lg[2]}</li>
   </ul>
   <p class="panel__hint">{t('panel_hint')}</p>
+  {shuffle_button('shuffle--map', t('shuffle_map'))}
 </div>"""
 
     curiosity = f"""
@@ -679,7 +693,9 @@ def index_page():
         <button class="chip" type="button" data-view="sleeves" aria-pressed="true">{t('sleeves')}</button>
         <button class="chip" type="button" data-view="list" aria-pressed="false">{t('list')}</button>
       </div>
+      {shuffle_button('shuffle--crate', t('shuffle'), t('shuffle_aria'))}
     </div>
+    <p class="visually-hidden" aria-live="polite" data-now-playing></p>
     <p class="linked" hidden><span class="linked__text"></span> <button class="linked__clear" type="button">{t('clear')}</button></p>
     <ul class="crate" data-view="sleeves">{records}</ul>
     <p class="crate__empty" hidden>{t('empty')} <button class="linked__clear-all" type="button">{t('reset')}</button></p>

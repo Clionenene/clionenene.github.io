@@ -45,6 +45,6 @@ Then open <http://localhost:8000/>.
 ## Files
 
 - `assets/css/site.css` — design system (paper, ink, three accents; Newsreader / IBM Plex)
-- `assets/js/site.js` — map tracing & selection, discography filters and linking, BibTeX copy, chart tooltips
+- `assets/js/site.js` — map tracing & selection, discography filters and linking, shuffle (records and questions), BibTeX copy, chart tooltips
 - `scripts/build.py` — generator (both languages), map layout, charts
 - `scripts/sleeves.py` — record sleeve artwork
